@@ -12,7 +12,7 @@
           <span>{{ task.id }}</span>
           <span>{{ task.title }}</span>
           <span>{{ task.description }}</span>
-          <span>{{ task.created_by_name ?? task.created_by }}</span>
+          <span>{{ task.created_by }}</span>
         </div>
       </div>
     </div>
@@ -32,19 +32,9 @@ const { getTaskByTeam: tasks, isTaskLoading } = storeToRefs(taskStore);
 watch(
   () => [route.params.workspace_id, route.params.team_id],
   async ([workspaceId, teamId]) => {
-    console.log("TasksView route params", { workspaceId, teamId });
-
     if (workspaceId && teamId) {
       await taskStore.getTaskByTeamStore(Number(workspaceId), Number(teamId));
     }
-  },
-  { immediate: true },
-);
-
-watch(
-  tasks,
-  (value) => {
-    console.log("TasksView tasks", value);
   },
   { immediate: true },
 );

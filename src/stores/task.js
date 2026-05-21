@@ -58,21 +58,6 @@ export const useTaskStore = defineStore("task", () => {
     return [];
   };
 
-  const normalizeTasks = (data) => {
-    if (Array.isArray(data)) return data;
-    if (Array.isArray(data?.tasks)) return data.tasks;
-    return [];
-  };
-
-  const logApiError = (label, error) => {
-    console.error(label, {
-      status: error.response?.status,
-      data: error.response?.data,
-      url: error.config?.url,
-      method: error.config?.method,
-    });
-  };
-
   const getMyWorkspaceStore = async () => {
     try {
       const res = await api.get("/getMyWorkspace");
@@ -97,33 +82,17 @@ export const useTaskStore = defineStore("task", () => {
   };
 
   const getTaskByTeamStore = async (workspace_id, team_id) => {
-    console.log("getTaskByTeamStore params", { workspace_id, team_id });
-
-    if (!workspace_id || !team_id) {
-      console.log("getTaskByTeamStore skipped: missing workspace_id or team_id");
-      getTaskByTeam.value = [];
-      return [];
-    }
-
     isTaskLoading.value = true;
 
     try {
-      const url = `/workspace/${workspace_id}/team/${team_id}/tasks`;
-      console.log("getTaskByTeamStore request", url);
-
       const res = await api.get(
-        url,
+        `/workspace/${workspace_id}/team/${team_id}/tasks`,
       );
-      console.log("getTaskByTeamStore response", res.data);
-
-      const tasks = normalizeTasks(res.data.data);
-      console.log("getTaskByTeamStore normalized tasks", tasks);
-
-      getTaskByTeam.value = tasks;
+      getTaskByTeam.value = res.data.data;
+      // console.log(getTaskByTeam.value);
       return getTaskByTeam.value;
     } catch (error) {
-      logApiError("Failed to get tasks by team", error);
-      getTaskByTeam.value = [];
+      console.log(error);
       return [];
     } finally {
       isTaskLoading.value = false;
