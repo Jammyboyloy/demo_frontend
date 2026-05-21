@@ -12,7 +12,7 @@
           <span>{{ task.id }}</span>
           <span>{{ task.title }}</span>
           <span>{{ task.description }}</span>
-          <span>{{ task.created_by_name }}</span>
+          <span>{{ task.created_by }}</span>
         </div>
       </div>
     </div>
